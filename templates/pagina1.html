@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagina_1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+<h2>Listas API</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>TEXT</th>
+        <th>NUMBER</th>
+        <th>DATE</th>
+        <th>CHOICE</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for i in lista_1 %}
+    <tr>
+        <td>{{i.id_1}}</td>
+        <td>{{i.texto}}</td>
+        <td>{{i.numero}}</td>
+        <td>{{i.data_now}}</td>
+        <td>{{i.escolha}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Lista_a</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>TEXT</th>
+        <th>NUMBER</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for i in lista_a %}
+    <tr>
+        <td>{{i.id_a}}</td>
+        <td>{{i.texto1}}</td>
+        <td>{{i.numero1}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Lista_1a</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>lIST_1</th>
+        <th>LIST_A</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for i in lista_1a %}
+    <tr>
+        <td>{{i["id_tabela_1a"]}}</td>
+        <td>{{i["nome_1"]}}</td>
+        <td>{{i["nome_a"]}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<div class="d-flex flex-row m-1 justify-content-around">
+    <button type="button" class="btn btn-primary m-1 p-3" data-bs-toggle="modal" data-bs-target="#New_List1">
+        <i class="bi-plus-circle"></i> adicionar lista_1
+    </button>
+
+    <button type="button" class="btn btn-primary m-1 p-3" data-bs-toggle="modal" data-bs-target="#New_List_a">
+        <i class="bi-plus-circle"></i> adicionar lista_a
+    </button>
+
+    <button type="button" class="btn btn-primary m-1 p-3" data-bs-toggle="modal" data-bs-target="#New_List_1a">
+        <i class="bi-plus-circle"></i> adicionar lista_1a
+    </button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="New_List1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="New_ListLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="New_ListLabel">Cadastrar lista_1</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="form-calc d-flex flex-column " action="{{url_for('post_tabela_l1')}}" method="post">
+                    <label>
+                        Texto:
+                        <input class="form-control w-100 m-2" placeholder="Defina o nome" name="form_texto"
+                        >
+                    </label>
+                    <label>
+                        Numero:
+                        <input class="form-control w-100 m-2" type="number" placeholder="Defina um numero"
+                               name="form_num">
+                    </label>
+                    <select name="form_esc" class="form-select m-2">
+                        <option value="mamifero">mamifero</option>
+                        <option value="ave">ave</option>
+                        <option value="reptil">reptil</option>
+                        <option value="anfibio">anfibio</option>
+                        <option value="peixe">peixe</option>
+                        <option value="outro">outro</option>
+                    </select>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-info">Cadastrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="New_List_a" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="New_List_aLabelA" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="New_List_aLabelA">Cadastrar lista_a</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="form-calc d-flex flex-column " action="{{url_for('post_tabela_la')}}" method="post">
+                    <label>
+                        Texto:
+                        <input class="form-control w-100 m-2" name="form_texto1"
+                        >
+                    </label>
+                    <label>
+                        Numero:
+                        <input class="form-control w-100 m-2" type="number"
+                               name="form_num1">
+                    </label>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-info">Cadastrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="New_List_1a" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="New_List_aLabel1A" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="New_List_aLabel1A">Cadastrar lista_a1</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="form-calc d-flex flex-column " action="{{url_for('post_tabela_l1a')}}" method="post">
+                    <select name="form-id-1" class="form-select m-2">
+                        {% for i in lista_1%}
+                        <option value="{{i.id_1}}">{{i.id_1}} - {{i.texto}}</option>
+                        {% endfor %}
+                    </select>
+                    <select name="form-id-a"  class="form-select m-2">
+                        {% for i in lista_a%}
+                        <option value="{{i.id_a}}">{{i.id_a}} - {{i.texto1}}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-info">Cadastrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>
